@@ -47,6 +47,8 @@
 
   const videoOverlay = document.getElementById('video-overlay');
   const searchingState = document.getElementById('searching-state');
+  const searchingTitle = document.getElementById('searching-title');
+  const searchingSub = document.getElementById('searching-sub');
   const disconnectedState = document.getElementById('disconnected-state');
   const disconnectedTitle = document.getElementById('disconnected-title');
   const disconnectedSub = document.getElementById('disconnected-sub');
@@ -94,6 +96,7 @@
     socket: null,
     mode: 'video', // 'video' | 'text'
     inChatScreen: false,
+    isSearchingStopped: true,
     matchStatus: 'idle', // 'idle' | 'searching' | 'connected' | 'disconnected'
     localStream: null,
     peerConnection: null,
@@ -101,11 +104,23 @@
     isMicMuted: false,
     isCamOff: false,
     isBlurred: false,
-    blurTimer: null,
+    manualBlurEnabled: false,
+    autoNextTimer: null,
     typingTimer: null,
     isTypingSent: false,
     iceServers: CONFIG.ICE_SERVERS,
   };
+
+  // Enforce strict local video muting on load to prevent microphone echo
+  function enforceLocalVideoMute() {
+    localVideo.muted = true;
+    localVideo.defaultMuted = true;
+    localVideo.volume = 0;
+    localVideo.setAttribute('muted', '');
+    localVideo.setAttribute('playsinline', '');
+    localVideo.setAttribute('autoplay', '');
+  }
+  enforceLocalVideoMute();
 
   // -------------------------------------------------------------------------
   // Security & Text Filter Helpers
@@ -212,11 +227,17 @@
     typingIndicator.classList.add('hidden');
   }
 
-  function showSearchingOverlay() {
+  function showSearchingOverlay(
+    title = 'Finding a match on Camlu...',
+    subtitle = 'Connecting you peer-to-peer with someone new'
+  ) {
+    if (searchingTitle) searchingTitle.textContent = title;
+    if (searchingSub) searchingSub.textContent = subtitle;
     videoOverlay.classList.remove('hidden');
     searchingState.classList.remove('hidden');
     disconnectedState.classList.add('hidden');
     blurToggleBtn.classList.add('hidden');
+    state.manualBlurEnabled = false;
     setRemoteBlur(false);
   }
 
@@ -227,6 +248,7 @@
     searchingState.classList.add('hidden');
     disconnectedState.classList.remove('hidden');
     blurToggleBtn.classList.add('hidden');
+    state.manualBlurEnabled = false;
     setRemoteBlur(false);
   }
 
@@ -237,20 +259,45 @@
   function setRemoteBlur(blurred) {
     state.isBlurred = blurred;
     remoteVideo.classList.toggle('blurred', blurred);
+    remoteVideo.style.filter = blurred ? 'blur(26px) brightness(0.75)' : 'none';
     blurToggleBtn.textContent = blurred ? 'Unblur Video' : 'Blur Video';
   }
 
-  function triggerSafetyBlur() {
-    if (state.mode !== 'video') return;
-    clearTimeout(state.blurTimer);
-    blurToggleBtn.classList.remove('hidden');
-    setRemoteBlur(true);
+  function clearRemoteBlurIfAllowed() {
+    if (state.matchStatus === 'connected' && !state.manualBlurEnabled) {
+      setRemoteBlur(false);
+      hideVideoOverlay();
+    }
+  }
 
-    state.blurTimer = setTimeout(() => {
-      if (state.matchStatus === 'connected' && state.isBlurred) {
-        setRemoteBlur(false);
+  function clearAutoNextTimer() {
+    if (state.autoNextTimer) {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
+    }
+  }
+
+  function scheduleAutoNext(
+    delayMs = 1100,
+    bannerMessage = 'Stranger disconnected. Finding a new match...'
+  ) {
+    if (state.isSearchingStopped || !state.inChatScreen) return;
+
+    clearAutoNextTimer();
+    closePeerConnection();
+    typingIndicator.classList.add('hidden');
+    setStatus('searching', bannerMessage);
+
+    if (state.mode === 'video') {
+      showSearchingOverlay(bannerMessage, 'Connecting you peer-to-peer with someone new');
+    }
+
+    state.autoNextTimer = setTimeout(() => {
+      state.autoNextTimer = null;
+      if (!state.isSearchingStopped && state.inChatScreen) {
+        requestNextMatch();
       }
-    }, CONFIG.AUTO_BLUR_MS || 2000);
+    }, delayMs);
   }
 
   function updateMediaControlUI() {
@@ -292,6 +339,21 @@
 
     socket.on('connect', () => {
       clearLandingAlert();
+      // Auto-requeue if socket reconnected while user is actively waiting for a match
+      if (state.inChatScreen && !state.isSearchingStopped && state.matchStatus !== 'connected') {
+        requestNextMatch();
+      }
+    });
+
+    socket.on('disconnect', () => {
+      if (state.inChatScreen && !state.isSearchingStopped) {
+        closePeerConnection();
+        typingIndicator.classList.add('hidden');
+        setStatus('searching', 'Connection lost. Reconnecting...');
+        if (state.mode === 'video') {
+          showSearchingOverlay('Reconnecting to Camlu...', 'Resuming match search automatically');
+        }
+      }
     });
 
     socket.on('connect_error', (err) => {
@@ -303,8 +365,8 @@
         showLandingAlert(
           'Connecting to Camlu server... If this is a free Render server, cold start may take ~20 seconds.'
         );
-      } else {
-        setStatus('disconnected', 'Reconnecting to server...');
+      } else if (!state.isSearchingStopped) {
+        setStatus('searching', 'Reconnecting to server...');
       }
     });
 
@@ -313,6 +375,7 @@
     });
 
     socket.on('searching', () => {
+      if (state.isSearchingStopped) return;
       setStatus('searching', 'Finding a match on Camlu...');
       clearChatMessages();
       appendChatMessage('system', 'Searching for a random stranger...');
@@ -322,6 +385,13 @@
     });
 
     socket.on('matched', async ({ initiator, iceServers }) => {
+      if (state.isSearchingStopped || !state.inChatScreen) {
+        socket.emit('leave-chat');
+        return;
+      }
+
+      clearAutoNextTimer();
+
       if (Array.isArray(iceServers) && iceServers.length > 0) {
         state.iceServers = iceServers;
       }
@@ -334,8 +404,10 @@
       );
 
       if (state.mode === 'video') {
+        state.manualBlurEnabled = false;
+        blurToggleBtn.classList.remove('hidden');
+        setRemoteBlur(false);
         hideVideoOverlay();
-        triggerSafetyBlur();
         await startWebRTC(initiator);
       }
     });
@@ -406,20 +478,30 @@
 
     socket.on('rate-limited', ({ message }) => {
       appendChatMessage('system', message || 'Please wait a moment before skipping again.');
+      if (!state.isSearchingStopped && state.inChatScreen && state.matchStatus === 'searching') {
+        scheduleAutoNext(1300, 'Finding a match on Camlu...');
+      }
     });
 
     socket.on('report-confirmed', ({ message }) => {
       appendChatMessage('system', message || 'Report submitted.');
-      // Automatically skip to a fresh match after reporting
-      requestNextMatch();
+      if (!state.isSearchingStopped && state.inChatScreen) {
+        scheduleAutoNext(900, 'Report submitted. Finding a new match...');
+      }
     });
 
     socket.on('peer-disconnected', ({ reason }) => {
-      closePeerConnection();
-      typingIndicator.classList.add('hidden');
-
       const label =
         reason === 'reported' ? 'Chat ended due to safety report' : 'Stranger disconnected';
+
+      if (!state.isSearchingStopped && state.inChatScreen) {
+        appendChatMessage('system', `${label}. Finding a new match...`);
+        scheduleAutoNext(1100, `${label}. Finding a new match...`);
+        return;
+      }
+
+      closePeerConnection();
+      typingIndicator.classList.add('hidden');
       setStatus('disconnected', label);
       appendChatMessage('system', `${label}. Click Next (Esc) to meet someone new.`);
 
@@ -456,12 +538,26 @@
 
     pc.ontrack = (event) => {
       if (event.streams && event.streams[0]) {
-        remoteVideo.srcObject = event.streams[0];
-      } else {
-        if (!remoteVideo.srcObject) {
-          remoteVideo.srcObject = new MediaStream();
+        const incomingStream = event.streams[0];
+        if (remoteVideo.srcObject !== incomingStream) {
+          remoteVideo.srcObject = incomingStream;
+          remoteVideo.muted = false;
+          remoteVideo.volume = 1;
+          remoteVideo.play().catch(() => {});
         }
-        remoteVideo.srcObject.addTrack(event.track);
+      } else {
+        let stream = remoteVideo.srcObject;
+        if (!(stream instanceof MediaStream)) {
+          stream = new MediaStream();
+          remoteVideo.srcObject = stream;
+        }
+        const alreadyAttached = stream.getTracks().some((t) => t.id === event.track.id);
+        if (!alreadyAttached) {
+          stream.addTrack(event.track);
+        }
+        remoteVideo.muted = false;
+        remoteVideo.volume = 1;
+        remoteVideo.play().catch(() => {});
       }
     };
 
@@ -473,9 +569,27 @@
       }
     };
 
+    const handlePeerDrop = () => {
+      if (pc !== state.peerConnection) return;
+      if (state.matchStatus === 'connected' && !state.isSearchingStopped && state.inChatScreen) {
+        appendChatMessage('system', 'Connection with stranger lost. Finding a new match...');
+        scheduleAutoNext(1100, 'Stranger disconnected. Finding a new match...');
+      }
+    };
+
     pc.onconnectionstatechange = () => {
-      if (pc.connectionState === 'failed') {
-        appendChatMessage('system', 'Peer connection interrupted. Try skipping to a new match.');
+      if (
+        pc.connectionState === 'disconnected' ||
+        pc.connectionState === 'failed' ||
+        pc.connectionState === 'closed'
+      ) {
+        handlePeerDrop();
+      }
+    };
+
+    pc.oniceconnectionstatechange = () => {
+      if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'closed') {
+        handlePeerDrop();
       }
     };
 
@@ -512,11 +626,11 @@
   }
 
   function closePeerConnection() {
-    clearTimeout(state.blurTimer);
     if (state.peerConnection) {
       state.peerConnection.ontrack = null;
       state.peerConnection.onicecandidate = null;
       state.peerConnection.onconnectionstatechange = null;
+      state.peerConnection.oniceconnectionstatechange = null;
       state.peerConnection.close();
       state.peerConnection = null;
     }
@@ -524,6 +638,7 @@
     if (remoteVideo.srcObject) {
       remoteVideo.srcObject = null;
     }
+    setRemoteBlur(false);
   }
 
   async function acquireLocalMedia() {
@@ -532,6 +647,8 @@
         'Camera and microphone require HTTPS (or localhost) in a modern browser. You can still use Text Only mode.'
       );
     }
+
+    releaseLocalMedia();
 
     const stream = await navigator.mediaDevices.getUserMedia({
       video: {
@@ -549,6 +666,7 @@
     state.localStream = stream;
     state.isMicMuted = false;
     state.isCamOff = false;
+    enforceLocalVideoMute();
     localVideo.srcObject = stream;
     updateMediaControlUI();
   }
@@ -576,9 +694,11 @@
   }
 
   function requestNextMatch() {
+    if (state.isSearchingStopped || !state.inChatScreen) return;
     const socket = ensureSocket();
     if (!socket) return;
 
+    clearAutoNextTimer();
     closePeerConnection();
     typingIndicator.classList.add('hidden');
     setStatus('searching', 'Finding a match on Camlu...');
@@ -619,6 +739,8 @@
     const socket = ensureSocket();
     if (!socket) return;
 
+    clearAutoNextTimer();
+    state.isSearchingStopped = false;
     state.inChatScreen = true;
     document.body.classList.add('in-chat');
     landingScreen.classList.add('hidden');
@@ -633,21 +755,10 @@
     requestNextMatch();
   }
 
-  function stopCurrentChat() {
-    if (state.socket) {
-      state.socket.emit('leave-chat');
-    }
-    closePeerConnection();
-    typingIndicator.classList.add('hidden');
-    setStatus('disconnected', 'You disconnected');
-    appendChatMessage('system', 'You ended the chat. Click Next (Esc) to find someone new.');
-
-    if (state.mode === 'video') {
-      showDisconnectedOverlay('You disconnected', 'Click Find Next Match to start again.');
-    }
-  }
-
   function exitToLanding(alertMessage = '') {
+    state.isSearchingStopped = true;
+    clearAutoNextTimer();
+
     if (state.socket) {
       state.socket.emit('leave-chat');
     }
@@ -657,6 +768,8 @@
 
     state.inChatScreen = false;
     state.matchStatus = 'idle';
+    state.manualBlurEnabled = false;
+    setRemoteBlur(false);
     document.body.classList.remove('in-chat');
     chatScreen.classList.remove('text-only');
     chatWorkspace.classList.remove('text-only');
@@ -695,16 +808,21 @@
   startVideoBtn.addEventListener('click', () => enterChat('video'));
   startTextBtn.addEventListener('click', () => enterChat('text'));
 
-  nextBtn.addEventListener('click', requestNextMatch);
-  overlayNextBtn.addEventListener('click', requestNextMatch);
-  textModeNextBtn.addEventListener('click', requestNextMatch);
+  nextBtn.addEventListener('click', () => {
+    state.isSearchingStopped = false;
+    requestNextMatch();
+  });
+  overlayNextBtn.addEventListener('click', () => {
+    state.isSearchingStopped = false;
+    requestNextMatch();
+  });
+  textModeNextBtn.addEventListener('click', () => {
+    state.isSearchingStopped = false;
+    requestNextMatch();
+  });
 
   stopBtn.addEventListener('click', () => {
-    if (state.matchStatus === 'disconnected') {
-      exitToLanding();
-    } else {
-      stopCurrentChat();
-    }
+    exitToLanding();
   });
 
   backHomeBtn.addEventListener('click', () => exitToLanding());
@@ -728,18 +846,22 @@
     updateMediaControlUI();
   });
 
-  // Safety blur click-to-unblur & toggle
+  // Safety blur manual toggle & auto-unblur on media playback
   blurToggleBtn.addEventListener('click', () => {
-    clearTimeout(state.blurTimer);
-    setRemoteBlur(!state.isBlurred);
+    state.manualBlurEnabled = !state.manualBlurEnabled;
+    setRemoteBlur(state.manualBlurEnabled);
   });
 
   remoteVideo.addEventListener('click', () => {
     if (state.isBlurred) {
-      clearTimeout(state.blurTimer);
+      state.manualBlurEnabled = false;
       setRemoteBlur(false);
     }
   });
+
+  remoteVideo.addEventListener('loadedmetadata', clearRemoteBlurIfAllowed);
+  remoteVideo.addEventListener('canplay', clearRemoteBlurIfAllowed);
+  remoteVideo.addEventListener('playing', clearRemoteBlurIfAllowed);
 
   // Chat submit & typing notifications
   chatForm.addEventListener('submit', (e) => {
@@ -830,7 +952,7 @@
       closeModal(legalModal);
       return;
     }
-    if (state.inChatScreen) {
+    if (state.inChatScreen && !state.isSearchingStopped) {
       e.preventDefault();
       requestNextMatch();
     }
