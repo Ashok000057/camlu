@@ -64,17 +64,6 @@ body.in-chat .site-footer {
   display: none;
 }
 
-/* Hide Monetag floating In-Page Push / Vignette overlays during active chat */
-body.in-chat-mode > *:not(header):not(main):not(footer):not(.modal):not(script):not(style):not(link),
-html:has(body.in-chat-mode) > *:not(head):not(body):not(script):not(style):not(link),
-body.in-chat-mode [data-zone='12552959'],
-body.in-chat-mode [data-zone='12552965'] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
 .hidden {
   display: none !important;
 }
