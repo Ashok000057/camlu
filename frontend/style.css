@@ -60,8 +60,11 @@ body.in-chat {
 }
 
 body.in-chat .site-header,
-body.in-chat .site-footer {
-  display: none;
+body.in-chat .site-footer,
+html.chat-entry #landing-screen,
+html.chat-entry .site-header,
+html.chat-entry .site-footer {
+  display: none !important;
 }
 
 .hidden {

@@ -710,12 +710,76 @@
     socket.emit('find-match', getPreferencesPayload());
   }
 
+  function isChatUrlMode() {
+    return new URLSearchParams(window.location.search).get('chat') === '1';
+  }
+
+  function saveChatPrefs(mode) {
+    try {
+      sessionStorage.setItem(
+        'camlu_chat_prefs',
+        JSON.stringify({
+          mode,
+          gender: myGenderSelect.value || 'any',
+          preference: genderFilterSelect.value || 'any',
+          language: languageSelect.value || 'any',
+          ageConfirmed: true,
+        })
+      );
+    } catch (_err) {
+      // Ignore storage errors in restricted browsing modes
+    }
+  }
+
+  function restoreChatPrefs() {
+    const params = new URLSearchParams(window.location.search);
+    let saved = {};
+    try {
+      saved = JSON.parse(sessionStorage.getItem('camlu_chat_prefs') || '{}') || {};
+    } catch (_err) {
+      saved = {};
+    }
+
+    const gender = params.get('gender') || saved.gender;
+    const pref = params.get('pref') || saved.preference;
+    const lang = params.get('lang') || saved.language;
+
+    if (gender && myGenderSelect.querySelector(`option[value="${gender}"]`)) {
+      myGenderSelect.value = gender;
+    }
+    if (pref && genderFilterSelect.querySelector(`option[value="${pref}"]`)) {
+      genderFilterSelect.value = pref;
+    }
+    if (lang && languageSelect.querySelector(`option[value="${lang}"]`)) {
+      languageSelect.value = lang;
+    }
+    ageConfirmCheckbox.checked = true;
+
+    const urlType = params.get('type');
+    if (urlType === 'text' || urlType === 'video') return urlType;
+    return saved.mode === 'text' ? 'text' : 'video';
+  }
+
   async function enterChat(mode) {
     clearLandingAlert();
 
-    if (!ageConfirmCheckbox.checked) {
-      showLandingAlert('Please confirm that you are 18 years or older to start chatting.');
-      ageConfirmCheckbox.focus();
+    if (!isChatUrlMode()) {
+      if (!ageConfirmCheckbox.checked) {
+        showLandingAlert('Please confirm that you are 18 years or older to start chatting.');
+        ageConfirmCheckbox.focus();
+        return;
+      }
+
+      // Reload cleanly to ?chat=1 so Monetag scripts never exist in memory during chat
+      saveChatPrefs(mode);
+      const query = new URLSearchParams({
+        chat: '1',
+        type: mode,
+        gender: myGenderSelect.value || 'any',
+        pref: genderFilterSelect.value || 'any',
+        lang: languageSelect.value || 'any',
+      });
+      window.location.assign(`/?${query.toString()}`);
       return;
     }
 
@@ -731,6 +795,7 @@
             : err.name === 'NotFoundError'
               ? 'No camera or microphone found. You can switch to Text Only mode.'
               : err.message || 'Could not access camera/microphone.';
+        document.documentElement.classList.remove('chat-entry');
         showLandingAlert(msg);
         return;
       }
@@ -744,6 +809,7 @@
     clearAutoNextTimer();
     state.isSearchingStopped = false;
     state.inChatScreen = true;
+    document.documentElement.classList.remove('chat-entry');
     document.body.classList.add('in-chat', 'in-chat-mode');
     landingScreen.classList.add('hidden');
     chatScreen.classList.remove('hidden');
@@ -768,10 +834,17 @@
     releaseLocalMedia();
     clearChatMessages();
 
+    if (isChatUrlMode() && !alertMessage) {
+      // Navigate back to clean / so Monetag + A-Ads resume on the Home Page
+      window.location.assign('/');
+      return;
+    }
+
     state.inChatScreen = false;
     state.matchStatus = 'idle';
     state.manualBlurEnabled = false;
     setRemoteBlur(false);
+    document.documentElement.classList.remove('chat-entry');
     document.body.classList.remove('in-chat', 'in-chat-mode');
     chatScreen.classList.remove('text-only');
     chatWorkspace.classList.remove('text-only');
@@ -975,6 +1048,10 @@
     });
   }
 
-  // Connect socket on page load so the live Online Users counter updates immediately
+  // Connect socket on page load; if ?chat=1 is in URL, auto-launch straight into chat
   ensureSocket();
+  if (isChatUrlMode()) {
+    const initialMode = restoreChatPrefs();
+    enterChat(initialMode);
+  }
 })();

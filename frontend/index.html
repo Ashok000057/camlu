@@ -57,7 +57,28 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
+
+  <!-- Conditional Monetag Loader: runs ONLY on Home/Landing (never when ?chat=1 is present) -->
+  <script>
+    (function () {
+      var isChatMode = new URLSearchParams(window.location.search).get('chat') === '1';
+      if (isChatMode) {
+        document.documentElement.classList.add('chat-entry');
+        return;
+      }
+
+      var pushTag = document.createElement('script');
+      pushTag.dataset.zone = '12552959';
+      pushTag.src = 'https://nap5k.com/tag.min.js';
+      (document.head || document.documentElement).appendChild(pushTag);
+
+      var vignetteTag = document.createElement('script');
+      vignetteTag.dataset.zone = '12552965';
+      vignetteTag.src = 'https://n6wxm.com/vignette.min.js';
+      (document.head || document.documentElement).appendChild(vignetteTag);
+    })();
+  </script>
 
   <!-- JSON-LD Structured Data: WebApplication -->
   <script type="application/ld+json">
@@ -713,6 +734,6 @@
   <!-- Socket.io Client (matches backend v4.8.x) + App Scripts -->
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
   <script src="config.js?v=2"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
