@@ -57,7 +57,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 
   <!-- JSON-LD Structured Data: WebApplication -->
   <script type="application/ld+json">
@@ -491,34 +491,41 @@
         <div class="chat-column">
           <aside class="ad-slot-wrapper ad-slot-chat-wrap" aria-label="Advertisement">
             <div id="ad-slot-chat" class="ad-slot-banner ad-slot-chat">
-              <div class="ad-desktop-only">
-                <script>
-                (function(youfjr){
-                var d = document,
-                    s = d.createElement('script'),
-                    l = d.currentScript || d.scripts[d.scripts.length - 1];
-                s.settings = youfjr || {};
-                s.src = "\/\/agonizingenthusiasm.com\/btXhVGs.dkGWlF0eYtW\/cl\/Le\/mA9\/u-ZGUfl-kaP\/TncL3aNezlAlwIMuz\/Myt\/N\/zncg3IMrDSAwz\/NkwC";
-                s.async = true;
-                s.referrerPolicy = 'no-referrer-when-downgrade';
-                l.parentNode.insertBefore(s, l);
-                })({})
-                </script>
-              </div>
-              <div class="ad-mobile-only">
-                <script>
-                (function(jpplrv){
-                var d = document,
-                    s = d.createElement('script'),
-                    l = d.currentScript || d.scripts[d.scripts.length - 1];
-                s.settings = jpplrv || {};
-                s.src = "\/\/agonizingenthusiasm.com\/b.X\/VmsrdfG\/lL0mYPWhcJ\/WeFmU9DuHZQU\/likHPVTKcF3GNyztAIwJMjjLE\/tRN\/zScp3fMpDCASyfNBQT";
-                s.async = true;
-                s.referrerPolicy = 'no-referrer-when-downgrade';
-                l.parentNode.insertBefore(s, l);
-                })({})
-                </script>
-              </div>
+              <script>
+              (function () {
+                var slot = document.getElementById('ad-slot-chat');
+                var chatScreen = document.getElementById('chat-screen');
+                var loaded = false;
+
+                function injectHilltopChatAd() {
+                  if (loaded || !slot || (chatScreen && chatScreen.classList.contains('hidden'))) return;
+                  loaded = true;
+
+                  var s = document.createElement('script');
+                  s.settings = {};
+                  if (window.innerWidth >= 901) {
+                    s.src = "\/\/agonizingenthusiasm.com\/btXhVGs.dkGWlF0eYtW\/cl\/Le\/mA9\/u-ZGUfl-kaP\/TncL3aNezlAlwIMuz\/Myt\/N\/zncg3IMrDSAwz\/NkwC";
+                  } else {
+                    s.src = "\/\/agonizingenthusiasm.com\/b.X\/VmsrdfG\/lL0mYPWhcJ\/WeFmU9DuHZQU\/likHPVTKcF3GNyztAIwJMjjLE\/tRN\/zScp3fMpDCASyfNBQT";
+                  }
+                  s.async = true;
+                  s.referrerPolicy = 'no-referrer-when-downgrade';
+                  slot.appendChild(s);
+                }
+
+                if (!chatScreen || !chatScreen.classList.contains('hidden')) {
+                  injectHilltopChatAd();
+                } else if (typeof MutationObserver === 'function') {
+                  var observer = new MutationObserver(function () {
+                    if (!chatScreen.classList.contains('hidden')) {
+                      observer.disconnect();
+                      injectHilltopChatAd();
+                    }
+                  });
+                  observer.observe(chatScreen, { attributes: true, attributeFilter: ['class'] });
+                }
+              })();
+              </script>
             </div>
           </aside>
 

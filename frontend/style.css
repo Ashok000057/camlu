@@ -708,18 +708,10 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   background: transparent;
   border: none;
   border-radius: var(--radius-md);
-}
-
-.ad-desktop-only,
-.ad-mobile-only {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* Landing Banner: HilltopAds 300x250 Desktop & Mobile */
@@ -789,17 +781,10 @@ kbd {
     width: 100%;
   }
 
-  .ad-desktop-only {
-    display: flex;
-  }
-
-  .ad-mobile-only {
-    display: none !important;
-  }
-
   .ad-slot-chat {
     max-width: 340px;
     min-height: 250px;
+    overflow: visible;
   }
 
   .control-bar {
@@ -1607,18 +1592,11 @@ kbd {
     flex-shrink: 0;
   }
 
-  .ad-desktop-only {
-    display: none !important;
-  }
-
-  .ad-mobile-only {
-    display: flex;
-  }
-
   .ad-slot-chat {
     max-width: 320px;
     min-height: 100px;
     max-height: none;
+    overflow: visible;
   }
 
   .ctrl-btn {
