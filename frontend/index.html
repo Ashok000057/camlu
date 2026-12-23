@@ -57,7 +57,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 
   <!-- JSON-LD Structured Data: WebApplication -->
   <script type="application/ld+json">
@@ -249,21 +249,15 @@
           </div>
         </div>
 
-        <!-- Landing Banner Ad Slot (HilltopAds 300x250 Desktop & Mobile) -->
+        <!-- Landing Banner Ad Slot (A-Ads Adaptive Banner) -->
         <aside class="ad-slot-wrapper ad-slot-landing-wrap" aria-label="Advertisement">
           <div id="ad-slot-landing" class="ad-slot-banner ad-slot-landing">
-            <script>
-            (function(youfjr){
-            var d = document,
-                s = d.createElement('script'),
-                l = d.currentScript || d.scripts[d.scripts.length - 1];
-            s.settings = youfjr || {};
-            s.src = "\/\/agonizingenthusiasm.com\/btXhVGs.dkGWlF0eYtW\/cl\/Le\/mA9\/u-ZGUfl-kaP\/TncL3aNezlAlwIMuz\/Myt\/N\/zncg3IMrDSAwz\/NkwC";
-            s.async = true;
-            s.referrerPolicy = 'no-referrer-when-downgrade';
-            l.parentNode.insertBefore(s, l);
-            })({})
-            </script>
+            <!-- BEGIN AADS AD UNIT 2467011 -->
+            <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+              <iframe data-aa='2467011' src='//acceptable.a-ads.com/2467011/?size=Adaptive'
+                style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+            </div>
+            <!-- END AADS AD UNIT 2467011 -->
           </div>
         </aside>
       </div>
@@ -487,45 +481,16 @@
           </div>
         </div>
 
-        <!-- Right Column: Banner Ad Above Text Chat Panel (Desktop 300x250) / Reordered to Bottom on Mobile (300x100) -->
+        <!-- Right Column: A-Ads Banner Above Text Chat Panel (Desktop) / Bottom Bar (Mobile) -->
         <div class="chat-column">
           <aside class="ad-slot-wrapper ad-slot-chat-wrap" aria-label="Advertisement">
             <div id="ad-slot-chat" class="ad-slot-banner ad-slot-chat">
-              <script>
-              (function () {
-                var slot = document.getElementById('ad-slot-chat');
-                var chatScreen = document.getElementById('chat-screen');
-                var loaded = false;
-
-                function injectHilltopChatAd() {
-                  if (loaded || !slot || (chatScreen && chatScreen.classList.contains('hidden'))) return;
-                  loaded = true;
-
-                  var s = document.createElement('script');
-                  s.settings = {};
-                  if (window.innerWidth >= 901) {
-                    s.src = "\/\/agonizingenthusiasm.com\/btXhVGs.dkGWlF0eYtW\/cl\/Le\/mA9\/u-ZGUfl-kaP\/TncL3aNezlAlwIMuz\/Myt\/N\/zncg3IMrDSAwz\/NkwC";
-                  } else {
-                    s.src = "\/\/agonizingenthusiasm.com\/b.X\/VmsrdfG\/lL0mYPWhcJ\/WeFmU9DuHZQU\/likHPVTKcF3GNyztAIwJMjjLE\/tRN\/zScp3fMpDCASyfNBQT";
-                  }
-                  s.async = true;
-                  s.referrerPolicy = 'no-referrer-when-downgrade';
-                  slot.appendChild(s);
-                }
-
-                if (!chatScreen || !chatScreen.classList.contains('hidden')) {
-                  injectHilltopChatAd();
-                } else if (typeof MutationObserver === 'function') {
-                  var observer = new MutationObserver(function () {
-                    if (!chatScreen.classList.contains('hidden')) {
-                      observer.disconnect();
-                      injectHilltopChatAd();
-                    }
-                  });
-                  observer.observe(chatScreen, { attributes: true, attributeFilter: ['class'] });
-                }
-              })();
-              </script>
+              <!-- BEGIN AADS AD UNIT 2467011 -->
+              <div id="frame-chat" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+                <iframe data-aa='2467011' src='//acceptable.a-ads.com/2467011/?size=Adaptive'
+                  style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+              </div>
+              <!-- END AADS AD UNIT 2467011 -->
             </div>
           </aside>
 

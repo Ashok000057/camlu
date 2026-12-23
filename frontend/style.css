@@ -708,32 +708,20 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden;
   background: transparent;
   border: none;
   border-radius: var(--radius-md);
 }
 
-/* Landing Banner: HilltopAds 300x250 Desktop & Mobile */
+/* Landing Banner: A-Ads Adaptive */
 .ad-slot-landing-wrap {
   margin-top: 26px;
 }
 
 .ad-slot-landing {
-  max-width: 340px;
-  min-height: 250px;
-}
-
-#ad-slot-landing iframe,
-#ad-slot-landing ins,
-#ad-slot-landing > div {
-  display: block !important;
-  min-width: 300px;
-  min-height: 250px;
-  margin: 0 auto;
-  border: 0;
-  visibility: visible !important;
-  opacity: 1 !important;
+  max-width: 728px;
+  min-height: 90px;
 }
 
 /* ==========================================================================
@@ -794,21 +782,9 @@ kbd {
   }
 
   .ad-slot-chat {
-    max-width: 340px;
-    min-height: 250px;
-    overflow: visible;
-  }
-
-  #ad-slot-chat iframe,
-  #ad-slot-chat ins,
-  #ad-slot-chat > div {
-    display: block !important;
-    min-width: 300px;
-    min-height: 250px;
-    margin: 0 auto;
-    border: 0;
-    visibility: visible !important;
-    opacity: 1 !important;
+    max-width: 100%;
+    min-height: 90px;
+    overflow: hidden;
   }
 
   .control-bar {
@@ -1386,7 +1362,7 @@ kbd {
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 100000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1617,22 +1593,10 @@ kbd {
   }
 
   .ad-slot-chat {
-    max-width: 320px;
-    min-height: 100px;
+    max-width: 100%;
+    min-height: 60px;
     max-height: none;
-    overflow: visible;
-  }
-
-  #ad-slot-chat iframe,
-  #ad-slot-chat ins,
-  #ad-slot-chat > div {
-    display: block !important;
-    min-width: 300px;
-    min-height: 100px;
-    margin: 0 auto;
-    border: 0;
-    visibility: visible !important;
-    opacity: 1 !important;
+    overflow: hidden;
   }
 
   .ctrl-btn {
