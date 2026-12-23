@@ -1,0 +1,27 @@
+{
+  "name": "camlu-backend",
+  "version": "1.0.0",
+  "description": "Signaling, matchmaking, and moderation server for Camlu random live video and text chat.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "camlu",
+    "webrtc",
+    "socket.io",
+    "video-chat",
+    "signaling"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

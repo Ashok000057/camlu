@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Camlu - Free Random Live Video &amp; Text Chat Online</title>
+  <meta
+    name="description"
+    content="Meet new people worldwide on Camlu — a free, instant random live video and text chat platform with no signup required. Powered by peer-to-peer WebRTC, a sleek dark AMOLED interface, and built-in 18+ safety moderation."
+  />
+  <meta
+    name="keywords"
+    content="Camlu, random video chat, live video chat, talk to strangers, free text chat, omegle alternative, camloo alternative, anonymous video chat, webrtc video chat"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#020202" />
+
+  <!-- Google Search Console Verification (URL Prefix -> HTML tag) -->
+  <!-- Replace PASTE_YOUR_GSC_CODE_HERE with the content value from Search Console -->
+  <meta name="google-site-verification" content="PASTE_YOUR_GSC_CODE_HERE" />
+
+  <!-- Canonical URL (swap https://camlu.vercel.app if your Vercel subdomain differs, e.g., https://camlu-chat.vercel.app) -->
+  <link rel="canonical" href="https://camlu.vercel.app/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Camlu" />
+  <meta property="og:title" content="Camlu - Free Random Live Video &amp; Text Chat Online" />
+  <meta
+    property="og:description"
+    content="Instant random live video and text chat with strangers around the world. Free, fast peer-to-peer WebRTC, no registration required."
+  />
+  <meta property="og:url" content="https://camlu.vercel.app/" />
+  <meta property="og:image" content="https://camlu.vercel.app/og-preview.svg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Camlu - Free Random Live Video &amp; Text Chat Online" />
+  <meta
+    name="twitter:description"
+    content="Instant random live video and text chat with strangers worldwide. Free, no signup, peer-to-peer privacy."
+  />
+  <meta name="twitter:image" content="https://camlu.vercel.app/og-preview.svg" />
+
+  <!-- Google Fonts: Orbitron (brand/headings) & Poppins (UI/chat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- JSON-LD Structured Data: WebApplication -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Camlu",
+      "url": "https://camlu.vercel.app/",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and WebRTC support",
+      "description": "Free, instant random live video and text chat online using peer-to-peer WebRTC with no signup required.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <!-- JSON-LD Structured Data: FAQPage -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Camlu completely free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Camlu is 100% free for both random live video chat and text-only chat, with no hidden subscriptions, coins, or account signup required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to create an account or log in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No registration is required. Confirm that you are 18 or older, optionally choose your language or gender filter, and click Start Video Chat or Text Only to connect immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Camlu record my video or chat messages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Video and audio streams travel directly peer-to-peer via WebRTC and are never recorded or stored on our servers. Text messages are relayed in real time without permanent chat logs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do safety reporting and auto-ban work on Camlu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every chat includes a Report & Block button and a 2-second safety blur when a new video match connects. If a user receives 3 unique safety reports within 30 minutes, our system temporarily blocks their IP address for 1 hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Camlu on my phone or without a webcam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Camlu is mobile-friendly and works in modern browsers on Android, iOS, Windows, and macOS. If you prefer not to share video or do not have a camera, select Text Only mode."
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <!-- =================================================================== -->
+  <!-- Global Header                                                       -->
+  <!-- =================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Camlu Home">
+        <img
+          src="favicon.svg"
+          alt="Camlu neon video camera logo"
+          class="brand-icon"
+          width="34"
+          height="34"
+        />
+        <span class="brand-wordmark">CAMLU</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#what-is-camlu">About</a>
+        <a href="#why-camlu">Features</a>
+        <a href="#safety-guidelines">Safety</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="online-pill" aria-live="polite" title="Live connected users">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <strong id="online-count">0</strong>
+        <span>online</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================= -->
+    <!-- SCREEN 1: Landing / Entry Screen                                  -->
+    <!-- ================================================================= -->
+    <section id="landing-screen" class="landing-screen" aria-label="Start chatting on Camlu">
+      <div class="hero-glow hero-glow-cyan" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-purple" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-badge">18+ Instant Peer-to-Peer Chat</div>
+        <h1 class="hero-title">
+          Talk to Strangers <span class="gradient-text">Live</span> on Camlu
+        </h1>
+        <p class="hero-subtitle">
+          Free, fast random video and text chat online. No accounts, no delays — one click to meet someone new.
+        </p>
+
+        <!-- Entry Control Card -->
+        <div class="entry-card" role="region" aria-label="Matchmaking preferences">
+          <div class="filters-grid">
+            <div class="field-group">
+              <label for="my-gender-select">I am (Optional)</label>
+              <select id="my-gender-select" class="select-input">
+                <option value="any" selected>Prefer not to say</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Non-binary / Other</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="gender-filter-select">Gender Filter</label>
+              <select id="gender-filter-select" class="select-input">
+                <option value="any" selected>Any Gender</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="other">Non-binary / Other</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="language-select">Country / Language</label>
+              <select id="language-select" class="select-input">
+                <option value="any" selected>Any Language / Global</option>
+                <option value="en">English (Global)</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+                <option value="de">German (Deutsch)</option>
+                <option value="pt">Portuguese (Português)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="ar">Arabic (العربية)</option>
+                <option value="ja">Japanese (日本語)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mandatory 18+ Checkbox -->
+          <label class="age-check-row" for="age-confirm">
+            <input type="checkbox" id="age-confirm" required />
+            <span>
+              I confirm that I am <strong>18 years or older</strong> and agree to the
+              <button type="button" class="inline-link" data-open-legal="terms">Terms of Service</button>
+              and
+              <button type="button" class="inline-link" data-open-legal="privacy">Privacy Policy</button>.
+            </span>
+          </label>
+
+          <!-- Alert Banner for Validation / Permissions / Server Bans -->
+          <div id="landing-alert" class="alert-banner hidden" role="alert"></div>
+
+          <!-- Primary Action Buttons -->
+          <div class="cta-row">
+            <button type="button" id="start-video-btn" class="btn btn-primary btn-glow">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="6" width="14" height="12" rx="2" />
+                <path d="M16 10l6-3v10l-6-3z" />
+              </svg>
+              Start Video Chat
+            </button>
+
+            <button type="button" id="start-text-btn" class="btn btn-secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              Text Only
+            </button>
+          </div>
+        </div>
+
+        <!-- Landing Banner Ad Slot (728x90 Desktop / 320x50 Mobile, CLS-safe) -->
+        <aside class="ad-slot-wrapper ad-slot-landing-wrap" aria-label="Advertisement">
+          <div id="ad-slot-landing" class="ad-slot-banner ad-slot-landing">
+            <!-- PASTE AD NETWORK SCRIPT HERE (e.g., Adsterra / Monetag) -->
+            <span class="ad-slot-placeholder">Ad Space &bull; 728&times;90 Desktop / 320&times;50 Mobile</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- Below-the-Fold SEO Content Section                              -->
+      <!-- =============================================================== -->
+      <section class="seo-section" aria-label="About Camlu and Frequently Asked Questions">
+        <div class="container seo-container">
+          <!-- What is Camlu? -->
+          <article id="what-is-camlu" class="seo-block">
+            <h2>What is Camlu?</h2>
+            <p>
+              <strong>Camlu</strong> is a free random live video and text chat web application built for instant, spontaneous conversations with people around the world. Similar to classic platforms like Omegle and Camloo, Camlu pairs you one-on-one with a stranger in seconds—without forcing you to create an account, verify a phone number, or download heavy apps.
+            </p>
+            <p>
+              Whether you want face-to-face live webcam conversations or prefer anonymous text-only chats, Camlu connects you directly in your browser using modern WebRTC technology.
+            </p>
+          </article>
+
+          <!-- Why Choose Camlu? -->
+          <article id="why-camlu" class="seo-block">
+            <h2>Why Choose Camlu?</h2>
+            <div class="features-grid">
+              <div class="feature-card">
+                <h3>Fast Peer-to-Peer WebRTC Video</h3>
+                <p>
+                  Video and audio stream directly between browsers using WebRTC, delivering low-latency HD conversations without routing media through slow middleman servers.
+                </p>
+              </div>
+              <div class="feature-card">
+                <h3>No Signup &amp; Privacy-First</h3>
+                <p>
+                  Jump straight into a chat with zero profiles or passwords. We never record video streams or archive your private chat history.
+                </p>
+              </div>
+              <div class="feature-card">
+                <h3>Sleek Dark AMOLED UI</h3>
+                <p>
+                  Designed with deep blacks and high-contrast neon accents to reduce eye strain during late-night chats and save battery on OLED screens.
+                </p>
+              </div>
+              <div class="feature-card">
+                <h3>Mobile-Friendly &amp; Responsive</h3>
+                <p>
+                  Enjoy a desktop side-by-side layout or a full-screen mobile video view with compact floating controls on Android, iOS, and tablets.
+                </p>
+              </div>
+              <div class="feature-card">
+                <h3>Instant Skip (<kbd>Esc</kbd>)</h3>
+                <p>
+                  Not feeling the vibe? Tap <strong>Next</strong> or press the <kbd>Esc</kbd> key to disconnect cleanly and match with someone new right away.
+                </p>
+              </div>
+              <div class="feature-card">
+                <h3>2-Second Safety Blur</h3>
+                <p>
+                  New video matches begin with a protective 2-second blur shield so you stay in control. Click anytime to unblur early or toggle blur back on.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Safety Guidelines -->
+          <article id="safety-guidelines" class="seo-block safety-card">
+            <h2>Safety Guidelines &amp; Moderation</h2>
+            <p>
+              Keeping Camlu respectful and safe is a shared responsibility. Every participant must follow our core community rules before starting a session:
+            </p>
+            <div class="safety-grid">
+              <div>
+                <h3>Strict 18+ Policy</h3>
+                <p>
+                  Camlu is exclusively for adults aged 18 and older. Any user suspected of being underage or engaging in inappropriate behavior involving minors will be immediately reported and blocked.
+                </p>
+              </div>
+              <div>
+                <h3>One-Click Report &amp; Auto-Ban</h3>
+                <p>
+                  If someone violates the rules (Nudity/NSFW, Harassment, Spam, or Underage), click <strong>Report &amp; Block</strong>. You are instantly skipped to a new match, and any IP receiving 3 unique reports within 30 minutes is automatically banned for 1 hour.
+                </p>
+              </div>
+              <div>
+                <h3>Anti-Spam &amp; Link Protection</h3>
+                <p>
+                  Built-in message filtering blocks phishing links, promotional URLs, and rapid bot flooding while keeping your text chat safe from XSS exploits.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frequently Asked Questions -->
+          <article id="faq" class="seo-block">
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>Is Camlu completely free to use?</summary>
+                <p>
+                  Yes. Camlu is 100% free for both random live video chat and text-only chat, with no hidden subscriptions, coins, or account signup required.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>Do I need to create an account or log in?</summary>
+                <p>
+                  No registration is required. Confirm that you are 18 or older, optionally choose your language or gender filter, and click Start Video Chat or Text Only to connect immediately.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>Does Camlu record my video or chat messages?</summary>
+                <p>
+                  No. Video and audio streams travel directly peer-to-peer via WebRTC and are never recorded or stored on our servers. Text messages are relayed in real time without permanent chat logs.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>How do safety reporting and auto-ban work on Camlu?</summary>
+                <p>
+                  Every chat includes a Report &amp; Block button and a 2-second safety blur when a new video match connects. If a user receives 3 unique safety reports within 30 minutes, our system temporarily blocks their IP address for 1 hour.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>Can I use Camlu on my phone or without a webcam?</summary>
+                <p>
+                  Yes. Camlu is mobile-friendly and works in modern browsers on Android, iOS, Windows, and macOS. If you prefer not to share video or do not have a camera, select Text Only mode.
+                </p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCREEN 2: Live Video & Text Chat Workspace                        -->
+    <!-- ================================================================= -->
+    <section id="chat-screen" class="chat-screen hidden" aria-label="Live chat room">
+      <!-- Compact Chat Top Bar -->
+      <div class="chat-topbar">
+        <div class="chat-topbar-left">
+          <button type="button" id="back-home-btn" class="icon-btn" title="Exit to Home" aria-label="Exit to Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <img src="favicon.svg" alt="Camlu logo" class="brand-icon-sm" width="24" height="24" />
+          <span class="brand-wordmark-sm">CAMLU</span>
+          <span id="mode-badge" class="mode-badge">Video</span>
+        </div>
+
+        <div class="chat-topbar-center">
+          <span id="connection-status-pill" class="status-pill status-searching">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connection-status-text">Finding a match on Camlu...</span>
+          </span>
+        </div>
+
+        <div class="chat-topbar-right">
+          <div class="online-pill online-pill-compact" aria-live="polite">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <strong id="chat-online-count">0</strong>
+            <span class="hide-mobile">online</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split Stage (Video + Chat) -->
+      <div id="chat-workspace" class="chat-workspace">
+        <!-- Video Stage (hidden in Text-Only mode) -->
+        <div id="video-stage" class="video-stage">
+          <div class="remote-video-wrap">
+            <video id="remote-video" autoplay playsinline></video>
+
+            <!-- Blur / Unblur Safety Toggle -->
+            <button
+              type="button"
+              id="blur-toggle-btn"
+              class="video-pill-btn hidden"
+              title="Toggle safety blur"
+            >
+              Unblur Video
+            </button>
+
+            <!-- Searching / Disconnected Overlay -->
+            <div id="video-overlay" class="video-overlay">
+              <div id="searching-state" class="overlay-state">
+                <div class="radar-spinner" aria-hidden="true">
+                  <span></span><span></span>
+                </div>
+                <p class="overlay-title">Finding a match on Camlu...</p>
+                <p class="overlay-sub">Connecting you peer-to-peer with someone new</p>
+              </div>
+
+              <div id="disconnected-state" class="overlay-state hidden">
+                <p class="overlay-title" id="disconnected-title">Stranger disconnected</p>
+                <p class="overlay-sub" id="disconnected-sub">Ready to meet someone else?</p>
+                <div class="overlay-actions">
+                  <button type="button" id="overlay-next-btn" class="btn btn-primary btn-glow">
+                    Find Next Match
+                  </button>
+                  <button type="button" id="overlay-home-btn" class="btn btn-ghost">
+                    Back to Home
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local Video PiP -->
+            <div id="local-video-wrap" class="local-video-wrap">
+              <video id="local-video" autoplay playsinline muted></video>
+              <div id="local-cam-off" class="local-cam-off hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 1l22 22M15 9l6-3v10l-3.5-1.75M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2" />
+                </svg>
+                <span>Camera Off</span>
+              </div>
+              <span class="pip-label">You</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Chat Panel -->
+        <aside id="chat-panel" class="chat-panel" aria-label="Text chat messages">
+          <div id="text-mode-banner" class="text-mode-banner hidden">
+            <span id="text-mode-status">Finding a text chat match on Camlu...</span>
+            <button type="button" id="text-mode-next-btn" class="btn btn-primary btn-sm hidden">
+              Find Next
+            </button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <span>Stranger is typing</span>
+            <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <input
+              type="text"
+              id="chat-input"
+              class="chat-input"
+              placeholder="Type a message..."
+              maxlength="500"
+              disabled
+              aria-label="Chat message input"
+            />
+            <button type="submit" id="send-btn" class="btn btn-send" disabled aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </form>
+        </aside>
+      </div>
+
+      <!-- Bottom Control Bar -->
+      <div class="control-bar" role="toolbar" aria-label="Chat controls">
+        <button type="button" id="next-btn" class="ctrl-btn ctrl-next" title="Skip to next stranger (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 4l10 8-10 8V4zM19 5v14" />
+          </svg>
+          <span>Next <small class="kbd-hint">(Esc)</small></span>
+        </button>
+
+        <button type="button" id="stop-btn" class="ctrl-btn ctrl-stop" title="Stop / Disconnect">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="2" />
+          </svg>
+          <span>Stop</span>
+        </button>
+
+        <button type="button" id="mute-btn" class="ctrl-btn" title="Mute / Unmute Microphone" aria-pressed="false">
+          <svg id="mic-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8" />
+          </svg>
+          <svg id="mic-off-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 1l22 22M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6" />
+            <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23M12 19v4M8 23h8" />
+          </svg>
+          <span id="mute-btn-label">Mute</span>
+        </button>
+
+        <button type="button" id="cam-btn" class="ctrl-btn" title="Toggle Camera On / Off" aria-pressed="false">
+          <svg id="cam-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="6" width="14" height="12" rx="2" />
+            <path d="M16 10l6-3v10l-6-3z" />
+          </svg>
+          <svg id="cam-off-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 1l22 22M16 10l6-3v10l-3.5-1.75M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2" />
+          </svg>
+          <span id="cam-btn-label">Cam Off</span>
+        </button>
+
+        <button type="button" id="report-btn" class="ctrl-btn ctrl-report" title="Report &amp; Block Stranger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" />
+          </svg>
+          <span>Report</span>
+        </button>
+      </div>
+
+      <!-- Chat Screen Banner Ad Slot (Bottom of Chat Panel on Desktop / Below Controls on Mobile) -->
+      <aside class="ad-slot-wrapper ad-slot-chat-wrap" aria-label="Advertisement">
+        <div id="ad-slot-chat" class="ad-slot-banner ad-slot-chat">
+          <!-- PASTE AD NETWORK SCRIPT HERE (e.g., Adsterra / Monetag) -->
+          <span class="ad-slot-placeholder">Sponsored Banner &bull; 320&times;50</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- Global Footer                                                       -->
+  <!-- =================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>CAMLU</strong> &mdash; Free Random Live Video &amp; Text Chat (18+)
+      </div>
+      <div class="footer-links">
+        <button type="button" class="inline-link" data-open-legal="terms">Terms of Service</button>
+        <button type="button" class="inline-link" data-open-legal="privacy">Privacy Policy</button>
+        <a href="terms.html">Terms Page</a>
+        <a href="privacy.html">Privacy Page</a>
+        <a href="mailto:safety@yourdomain.com">safety@yourdomain.com</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Camlu. Peer-to-peer WebRTC video is never recorded.</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- Report & Block Modal                                                -->
+  <!-- =================================================================== -->
+  <div id="report-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-backdrop" data-close-modal="report-modal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="report-modal-title">Report &amp; Block Stranger</h2>
+        <button type="button" class="modal-close" data-close-modal="report-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Submitting a report immediately ends this chat and moves you to a new match. Users who receive multiple unique reports are automatically IP-banned.
+      </p>
+      <form id="report-form" class="report-form">
+        <label class="radio-option">
+          <input type="radio" name="report-reason" value="nudity" required />
+          <span><strong>Nudity / NSFW</strong> &mdash; Explicit or inappropriate exposure</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="report-reason" value="harassment" />
+          <span><strong>Harassment</strong> &mdash; Abuse, hate speech, or threats</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="report-reason" value="spam" />
+          <span><strong>Spam / Scam</strong> &mdash; Bots, advertising, or phishing links</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="report-reason" value="underage" />
+          <span><strong>Underage</strong> &mdash; User appears to be under 18</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="report-modal">Cancel</button>
+          <button type="submit" class="btn btn-danger">Report &amp; Skip</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- Legal / Safety Modal (Terms, Privacy, Contact)                      -->
+  <!-- =================================================================== -->
+  <div id="legal-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-backdrop" data-close-modal="legal-modal"></div>
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="legal-modal-title">Camlu Legal &amp; Safety</h2>
+        <button type="button" class="modal-close" data-close-modal="legal-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="legal-tabs" role="tablist">
+        <button type="button" class="legal-tab active" data-legal-tab="terms" role="tab">Terms of Service</button>
+        <button type="button" class="legal-tab" data-legal-tab="privacy" role="tab">Privacy Policy</button>
+        <button type="button" class="legal-tab" data-legal-tab="contact" role="tab">Safety &amp; Contact</button>
+      </div>
+
+      <div class="legal-body">
+        <div id="legal-panel-terms" class="legal-panel">
+          <h3>Terms of Service</h3>
+          <p>
+            By accessing or using Camlu, you confirm that you are at least <strong>18 years of age</strong> and legally permitted to use adult-only peer-to-peer communication services in your jurisdiction.
+          </p>
+          <ul>
+            <li><strong>Prohibited Conduct:</strong> Nudity, sexually explicit content, harassment, hate speech, threats, impersonation, spam links, bots, and any participation by minors under 18 are strictly forbidden.</li>
+            <li><strong>Moderation:</strong> Camlu reserves the right to disconnect or temporarily/permanently block any IP address that violates these terms or accumulates community safety reports.</li>
+            <li><strong>No Warranty:</strong> Camlu is provided &ldquo;as is&rdquo; for spontaneous live communication. Exercise caution and never share personal financial details, home addresses, or passwords with strangers.</li>
+          </ul>
+        </div>
+
+        <div id="legal-panel-privacy" class="legal-panel hidden">
+          <h3>Privacy Policy</h3>
+          <p>
+            Camlu is built with privacy at its core. We require no user registration, email address, or profile creation.
+          </p>
+          <ul>
+            <li><strong>Peer-to-Peer Video &amp; Audio:</strong> All live video and audio streams are transmitted directly between connected browsers using WebRTC. Camlu does <strong>not</strong> record, intercept, or store your video or voice calls.</li>
+            <li><strong>Text Messages:</strong> Text chats are relayed in real time between active peers and are not saved in any persistent database.</li>
+            <li><strong>Temporary IP Logs for Abuse Prevention:</strong> Your IP address is held temporarily in server memory solely to enforce rate limits, prevent bot spam, and apply automated temporary bans when safety reports occur.</li>
+          </ul>
+        </div>
+
+        <div id="legal-panel-contact" class="legal-panel hidden">
+          <h3>Contact &amp; Grievance Officer</h3>
+          <p>
+            To report severe safety issues, copyright concerns, or appeal an automated temporary block, contact our moderation and safety team:
+          </p>
+          <p class="contact-highlight">
+            Email: <a href="mailto:safety@yourdomain.com">safety@yourdomain.com</a>
+          </p>
+          <p>
+            Please include the approximate UTC timestamp of the incident so we can review temporary abuse-prevention logs promptly.
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close-modal="legal-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socket.io Client (matches backend v4.8.x) + App Scripts -->
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

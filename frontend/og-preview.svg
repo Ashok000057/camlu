@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020202" />
+      <stop offset="100%" stop-color="#0e0818" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00ffff" />
+      <stop offset="100%" stop-color="#8A2BE2" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="220" cy="140" r="240" fill="#00ffff" fill-opacity="0.08" />
+  <circle cx="980" cy="490" r="260" fill="#8A2BE2" fill-opacity="0.12" />
+  <rect x="90" y="90" width="1020" height="450" rx="28" fill="#0a0a0f" stroke="url(#accent)" stroke-width="2" />
+  <text x="600" y="275" text-anchor="middle" font-family="Orbitron, Arial, sans-serif" font-size="92" font-weight="800" fill="#00ffff" letter-spacing="8">CAMLU</text>
+  <text x="600" y="345" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="500" fill="#e8f1f5">Free Random Live Video &amp; Text Chat Online</text>
+  <rect x="380" y="395" width="440" height="58" rx="29" fill="url(#accent)" fill-opacity="0.18" stroke="#00ffff" stroke-width="1.5" />
+  <text x="600" y="432" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">Instant WebRTC • No Signup • 18+ Safe</text>
+</svg>

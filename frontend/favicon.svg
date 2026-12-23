@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="camluGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ffff" />
+      <stop offset="100%" stop-color="#8A2BE2" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#050508" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#camluGrad)" stroke-width="2.5" />
+  <rect x="12" y="19" width="28" height="26" rx="6" stroke="url(#camluGrad)" stroke-width="3.2" />
+  <path d="M40 27L52 20V44L40 37V27Z" stroke="#00ffff" stroke-width="3.2" stroke-linejoin="round" />
+  <circle cx="26" cy="32" r="5.5" fill="#00ffff" />
+</svg>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Swap https://camlu.vercel.app if your Vercel subdomain differs (e.g., https://camlu-chat.vercel.app)
+Sitemap: https://camlu.vercel.app/sitemap.xml
