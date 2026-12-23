@@ -54,7 +54,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 
   <!-- JSON-LD Structured Data: WebApplication -->
   <script type="application/ld+json">
@@ -474,39 +474,49 @@
           </div>
         </div>
 
-        <!-- Text Chat Panel -->
-        <aside id="chat-panel" class="chat-panel" aria-label="Text chat messages">
-          <div id="text-mode-banner" class="text-mode-banner hidden">
-            <span id="text-mode-status">Finding a text chat match on Camlu...</span>
-            <button type="button" id="text-mode-next-btn" class="btn btn-primary btn-sm hidden">
-              Find Next
-            </button>
-          </div>
+        <!-- Right Column: Banner Ad Above Text Chat Panel (Desktop) / Reordered on Mobile -->
+        <div class="chat-column">
+          <aside class="ad-slot-wrapper ad-slot-chat-wrap" aria-label="Advertisement">
+            <div id="ad-slot-chat" class="ad-slot-banner ad-slot-chat">
+              <!-- PASTE AD NETWORK SCRIPT HERE (e.g., Adsterra / Monetag) -->
+              <span class="ad-slot-placeholder">Sponsored Banner &bull; 320&times;50</span>
+            </div>
+          </aside>
 
-          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+          <!-- Text Chat Panel -->
+          <aside id="chat-panel" class="chat-panel" aria-label="Text chat messages">
+            <div id="text-mode-banner" class="text-mode-banner hidden">
+              <span id="text-mode-status">Finding a text chat match on Camlu...</span>
+              <button type="button" id="text-mode-next-btn" class="btn btn-primary btn-sm hidden">
+                Find Next
+              </button>
+            </div>
 
-          <div id="typing-indicator" class="typing-indicator hidden">
-            <span>Stranger is typing</span>
-            <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          </div>
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
 
-          <form id="chat-form" class="chat-form" autocomplete="off">
-            <input
-              type="text"
-              id="chat-input"
-              class="chat-input"
-              placeholder="Type a message..."
-              maxlength="500"
-              disabled
-              aria-label="Chat message input"
-            />
-            <button type="submit" id="send-btn" class="btn btn-send" disabled aria-label="Send message">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-              </svg>
-            </button>
-          </form>
-        </aside>
+            <div id="typing-indicator" class="typing-indicator hidden">
+              <span>Stranger is typing</span>
+              <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+
+            <form id="chat-form" class="chat-form" autocomplete="off">
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="Type a message..."
+                maxlength="500"
+                disabled
+                aria-label="Chat message input"
+              />
+              <button type="submit" id="send-btn" class="btn btn-send" disabled aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+            </form>
+          </aside>
+        </div>
       </div>
 
       <!-- Bottom Control Bar -->
@@ -555,14 +565,6 @@
           <span>Report</span>
         </button>
       </div>
-
-      <!-- Chat Screen Banner Ad Slot (Bottom of Chat Panel on Desktop / Below Controls on Mobile) -->
-      <aside class="ad-slot-wrapper ad-slot-chat-wrap" aria-label="Advertisement">
-        <div id="ad-slot-chat" class="ad-slot-banner ad-slot-chat">
-          <!-- PASTE AD NETWORK SCRIPT HERE (e.g., Adsterra / Monetag) -->
-          <span class="ad-slot-placeholder">Sponsored Banner &bull; 320&times;50</span>
-        </div>
-      </aside>
     </section>
   </main>
 
@@ -699,7 +701,7 @@
 
   <!-- Socket.io Client (matches backend v4.8.x) + App Scripts -->
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
