@@ -636,6 +636,7 @@
     }
     state.pendingIceCandidates = [];
     if (remoteVideo.srcObject) {
+      remoteVideo.pause();
       remoteVideo.srcObject = null;
     }
     setRemoteBlur(false);
@@ -667,7 +668,8 @@
     state.isMicMuted = false;
     state.isCamOff = false;
     enforceLocalVideoMute();
-    localVideo.srcObject = stream;
+    // Attach only video tracks to local preview so local audio never loops back to speakers
+    localVideo.srcObject = new MediaStream(stream.getVideoTracks());
     updateMediaControlUI();
   }
 
@@ -742,7 +744,7 @@
     clearAutoNextTimer();
     state.isSearchingStopped = false;
     state.inChatScreen = true;
-    document.body.classList.add('in-chat');
+    document.body.classList.add('in-chat', 'in-chat-mode');
     landingScreen.classList.add('hidden');
     chatScreen.classList.remove('hidden');
 
@@ -770,7 +772,7 @@
     state.matchStatus = 'idle';
     state.manualBlurEnabled = false;
     setRemoteBlur(false);
-    document.body.classList.remove('in-chat');
+    document.body.classList.remove('in-chat', 'in-chat-mode');
     chatScreen.classList.remove('text-only');
     chatWorkspace.classList.remove('text-only');
     chatScreen.classList.add('hidden');
@@ -957,6 +959,21 @@
       requestNextMatch();
     }
   });
+
+  // Keep body.in-chat-mode strictly synced with #chat-screen visibility
+  function syncInChatBodyClass() {
+    const isChatVisible = !chatScreen.classList.contains('hidden');
+    document.body.classList.toggle('in-chat-mode', isChatVisible);
+  }
+  syncInChatBodyClass();
+
+  if (typeof MutationObserver === 'function') {
+    const chatVisibilityObserver = new MutationObserver(syncInChatBodyClass);
+    chatVisibilityObserver.observe(chatScreen, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  }
 
   // Connect socket on page load so the live Online Users counter updates immediately
   ensureSocket();
