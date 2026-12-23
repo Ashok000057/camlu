@@ -7,8 +7,8 @@
 (function (global) {
   'use strict';
 
-  // Replace with your deployed Render backend URL before deploying frontend to Vercel
-  const PRODUCTION_SERVER_URL = 'https://your-camlu-backend.onrender.com';
+  // Live Render signaling backend URL
+  const PRODUCTION_SERVER_URL = 'https://camlu.onrender.com';
   const LOCAL_SERVER_URL = 'http://localhost:3000';
 
   const hostname = global.location ? global.location.hostname : '';
