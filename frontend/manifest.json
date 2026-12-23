@@ -1,0 +1,19 @@
+{
+  "name": "Camlu",
+  "short_name": "Camlu",
+  "description": "Free random live video and text chat online with strangers worldwide and in India. No login or signup required.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#020202",
+  "background_color": "#020202",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
