@@ -16,7 +16,7 @@
       ]
     },
     {
-      "source": "/(style\\.css|app\\.js|favicon\\.svg|og-preview\\.svg|og-preview\\.png|manifest\\.json)",
+      "source": "/(style\\.css|app\\.js|adsterra-banner\\.js|favicon\\.svg|og-preview\\.svg|og-preview\\.png|manifest\\.json)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]
